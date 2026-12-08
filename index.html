@@ -1,278 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Margin Calculator — Beverage Cost & Margin Utility</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #121a31;
-      --surface-alt: #182342;
-      --text: #f3f6fc;
-      --muted: #a9b6d3;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --border: rgba(255, 255, 255, 0.1);
-      --maxw: 920px;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Interactive Margin Calculator — Beverage Cost &amp; Margin Tool</title>
+<meta name="description" content="Interactive Margin Calculator for the beverage industry: find your true stripped cost, retail price and gross margin after deposit and tax." />
+<style>
+:root{
+  --slate-950:#020617;--slate-900:#0f172a;--slate-800:#1e293b;--slate-700:#334155;--slate-600:#475569;--slate-500:#64748b;--slate-400:#94a3b8;--slate-200:#e2e8f0;--slate-100:#f1f5f9;--slate-50:#f8fafc;
+  --indigo-950:#1e1b4b;--indigo-700:#4338ca;--indigo-600:#4f46e5;--indigo-200:#c7d2fe;--indigo-50:#eef2ff;
+  --amber-400:#fbbf24;--amber-300:#fcd34d;--emerald-700:#047857;
+  --maxw:760px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--slate-100);color:var(--slate-900);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--indigo-600);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+/* top bar */
+.topbar{background:var(--slate-950);border-bottom:1px solid var(--slate-800);position:sticky;top:0;z-index:10}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{color:#fff;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:var(--slate-200);background:var(--slate-800);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700}
+.nav a:hover{text-decoration:none;background:var(--slate-700)}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+/* hero */
+.hero{background:linear-gradient(135deg,var(--slate-950),var(--indigo-950) 55%,var(--slate-900));color:#fff;border-bottom:1px solid rgba(67,56,202,.4)}
+.hero .wrap{padding-top:44px;padding-bottom:44px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-300)}
+.hero h1{margin-top:8px;font-size:clamp(28px,6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.tagline{margin-top:8px;color:var(--indigo-200);font-size:16px}
+.hero p.lead{margin-top:16px;color:var(--slate-200);max-width:58ch;font-size:15px}
+.cta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:800;font-size:14px}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.btn-amber{background:var(--amber-400);color:var(--slate-950)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)}
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+/* cards */
+main .wrap{padding-top:24px;padding-bottom:48px;display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--slate-200);border-radius:16px;padding:22px}
+.card h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.card h3{font-size:14px;font-weight:800;margin-top:18px}
+.card p,.card li{color:var(--slate-600);font-size:14.5px}
+.card p+p{margin-top:10px}
+.card ul{margin-top:10px;padding-left:20px;display:grid;gap:6px}
+.label{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:6px;background:var(--slate-100);color:var(--slate-600);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.muted{color:var(--slate-500);font-size:13px}
 
-    header.topbar {
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 16, 32, 0.9);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+.formula{margin-top:12px;display:grid;gap:8px}
+.formula div{background:var(--indigo-50);border:1px solid #e0e7ff;border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--slate-800)}
+.formula b{color:var(--indigo-700)}
 
-    .nav-wrap {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
+.plans{margin-top:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.plan{border:1px solid var(--slate-200);border-radius:12px;padding:14px;background:var(--slate-50)}
+.plan.best{border-color:var(--amber-400);background:#fffbeb}
+.plan .name{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
+.badge{background:var(--amber-400);color:var(--slate-950);font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px}
+.plan .price{font-size:22px;font-weight:800;margin-top:4px;color:var(--slate-900)}
+.plan .note{font-size:12.5px;color:var(--slate-500)}
 
-    .brand {
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.1rem;
-      font-size: 0.92rem;
-    }
-
-    .hero {
-      max-width: var(--maxw);
-      margin: 2rem auto 0;
-      padding: 0 1.25rem;
-    }
-
-    .banner-box {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-    }
-
-    .banner-box svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .hero-copy {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .hero-copy p {
-      color: var(--muted);
-      max-width: 58ch;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.65rem 1.15rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #06101e;
-      border-color: var(--accent);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    main {
-      max-width: var(--maxw);
-      margin: 2.5rem auto 4rem;
-      padding: 0 1.25rem;
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    section.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    section.card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 0.65rem;
-    }
-
-    section.card p, section.card li {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    section.card ul {
-      padding-left: 1.25rem;
-      margin-top: 0.5rem;
-      display: grid;
-      gap: 0.4rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .embed-placeholder {
-      margin-top: 1rem;
-      background: var(--surface-alt);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 10px;
-      padding: 1.25rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.75rem 1.25rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-  </style>
+.policy h3:first-of-type{margin-top:14px}
+footer{background:var(--slate-950);color:var(--slate-400);font-size:12.5px;text-align:center;padding:22px 20px}
+footer a{color:var(--slate-200)}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="nav-wrap">
-      <div class="brand">Interactive Margin Calculator</div>
-      <nav>
-        <a href="#calculator">Calculator</a>
-        <a href="#features">Features</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#support">Support</a>
-      </nav>
-    </div>
-  </header>
 
-  <div class="hero">
-    <div class="banner-box">
-      <svg viewBox="0 0 920 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Beverage Industry Interactive Margin Calculator banner">
-        <defs>
-          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#111b3a" />
-            <stop offset="100%" stop-color="#1f356d" />
-          </linearGradient>
-        </defs>
-        <rect width="920" height="190" fill="url(#bgGrad)" />
-        <text x="36" y="48" fill="#7dd3fc" font-size="13" font-weight="700" letter-spacing="2">BEVERAGE INDUSTRY</text>
-        <text x="36" y="96" fill="#ffffff" font-size="34" font-weight="800">Interactive Margin Calculator</text>
-        <text x="36" y="132" fill="#cbd5e1" font-size="16">Know your true cost. Protect your profit.</text>
-        <g transform="translate(710, 38)" fill="none" stroke="#38bdf8" stroke-width="2.5">
-          <rect x="0" y="20" width="44" height="96" rx="8" />
-          <line x1="0" y1="40" x2="44" y2="40" />
-          <line x1="0" y1="96" x2="44" y2="96" />
-          <path d="M72 34 h36 v14 l-8 8 v60 h-20 v-60 l-8 -8 z" />
-          <path d="M132 54 h36 l-5 62 h-26 z" />
-        </g>
-      </svg>
-    </div>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Interactive Margin Calculator</div>
+    <nav class="nav">
+      <a href="#calculator">Calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#support">Support</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
 
-    <div class="hero-copy">
-      <p>
-        Solve for full cost, retail price, or gross margin after stripping container deposits and tax—built for beverage category management, pricing checks, and quick SKU comparisons.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#calculator">Open Calculator</a>
-        <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
-      </div>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Beverage Industry</div>
+    <h1>Interactive Margin Calculator</h1>
+    <div class="tagline">Know your true cost. Protect your profit.</div>
+    <p class="lead">Strip container deposits and tax out of your invoice cost, then solve for retail price, gross margin, or the most you can pay. Built for beverage category management, pricing checks and quick SKU comparisons.</p>
+    <div class="cta">
+      <a class="btn btn-amber" href="#calculator">Get the Calculator</a>
+      <a class="btn btn-ghost" href="#privacy">Privacy Policy</a>
     </div>
   </div>
+</section>
 
-  <main>
-    <section class="card" id="calculator">
-      <h2>3-Way Margin &amp; Cost Solver</h2>
-      <p>
-        Strip deposit and tax before calculating margin so container deposits and sales tax do not distort your true gross profit or markup percentages.
-      </p>
-      <div class="embed-placeholder">
-        <strong>Use the Interactive Margin Calculator:</strong> Download from the Apple App Store (or use your calculator page on <a href="https://sites.google.com/view/interactive-3-way-margin-calcu/full-page-embed?authuser=0">Google Sites</a>).
-      </div>
-    </section>
+<main>
+<div class="wrap">
 
-    <div class="grid-2" id="features">
-      <section class="card">
-        <h2>Core Capabilities</h2>
-        <ul>
-          <li><strong>3-Way Solving:</strong> Solve for Full Cost, Retail Price, or Gross Margin.</li>
-          <li><strong>Deposit &amp; Tax Stripping:</strong> Separate container deposits and tax to find true stripped cost.</li>
-          <li><strong>Local SKU Storage:</strong> Save, reload, and manage SKUs locally on your device.</li>
-          <li><strong>Pro Tier ($0.99/mo):</strong> Optional upgrade for CSV export and ad-free usage.</li>
-        </ul>
-      </section>
-
-      <section class="card" id="support">
-        <h2>Support &amp; App Info</h2>
-        <p>
-          Need help with pricing formulas, CSV export, or restoring your <strong>$0.99/month Pro</strong> subscription?
-        </p>
-        <ul>
-          <li><strong>Contact:</strong> <a href="mailto:sborchert@mtroyal.ca">sborchert@mtroyal.ca</a></li>
-          <li><strong>Subscription Restore:</strong> Use <em>Restore Purchases</em> inside the Pro modal on the same Apple ID.</li>
-          <li><strong>Platform:</strong> Web &amp; iOS (App Store / TestFlight).</li>
-        </ul>
-      </section>
+  <section class="card" id="calculator">
+    <span class="label">The calculator</span>
+    <h2>Four tools in one app</h2>
+    <ul>
+      <li><strong>Retail:</strong> enter your full invoice cost and target margin to get the retail price, gross profit and markup.</li>
+      <li><strong>Margin:</strong> enter your cost and selling price to see the gross margin you're actually making.</li>
+      <li><strong>Cost:</strong> enter a selling price and target margin to find the most you can pay on the invoice.</li>
+      <li><strong>Calculator:</strong> a standard calculator that can send its result straight to the Retail tab.</li>
+    </ul>
+    <div class="formula">
+      <div><b>Stripped cost</b> = (Full cost − Deposit) ÷ (1 + Tax rate)</div>
+      <div><b>Retail price</b> = Stripped cost ÷ (1 − Gross margin)</div>
+      <div><b>Markup</b> = (Retail price − Stripped cost) ÷ Stripped cost</div>
     </div>
+    <p style="margin-top:14px">Get it on iPhone from the Apple App Store, or use the <a href="https://williamb2015.github.io/Interactive-Margin-Calculator-Website/">web version</a>.</p>
+  </section>
 
-    <section class="card" id="privacy">
-      <h2>Privacy Policy</h2>
-      <p><strong>Effective Date:</strong> December 4, 2026</p>
-      <ul>
-        <li><strong>Local Data Storage:</strong> Saved SKUs, cost inputs, and margin calculations stay locally on your device without requiring an account or external SKU database.</li>
-        <li><strong>In-App Subscriptions ($0.99/mo Pro):</strong> Billing is handled through Apple's App Store and entitlement status via RevenueCat; we do not store payment card details.</li>
-        <li><strong>Google AdMob (Free Tier):</strong> Free-tier ads may use device or ad identifiers subject to iOS permissions and <a href="https://policies.google.com/technologies/partner-sites">Google's Privacy &amp; Terms</a>. Upgrading to Pro removes ads.</li>
-        <li><strong>Questions:</strong> Reach out at <a href="mailto:sborchert@mtroyal.ca">sborchert@mtroyal.ca</a>.</li>
-      </ul>
-    </section>
-  </main>
+  <section class="card" id="pricing">
+    <span class="label">Pro access</span>
+    <h2>Plans</h2>
+    <p>Pro unlocks the full app: unlimited saved SKUs, your own editable presets, and CSV export. Monthly and yearly plans start with a 7-day free trial for new subscribers.</p>
+    <div class="plans">
+      <div class="plan best">
+        <div class="name">Yearly <span class="badge">BEST VALUE</span></div>
+        <div class="price">$9.99<span class="note"> / year</span></div>
+        <div class="note">7-day free trial</div>
+      </div>
+      <div class="plan">
+        <div class="name">Monthly</div>
+        <div class="price">$0.99<span class="note"> / month</span></div>
+        <div class="note">7-day free trial</div>
+      </div>
+      <div class="plan">
+        <div class="name">Lifetime</div>
+        <div class="price">$19.99<span class="note"> once</span></div>
+        <div class="note">One-time purchase. No subscription.</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:12px">Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
+  </section>
 
-  <footer>
-    Interactive Margin Calculator &middot; <a href="#privacy">Privacy Policy</a> &middot; <a href="#support">Support</a>
-  </footer>
+  <section class="card" id="support">
+    <span class="label">Help</span>
+    <h2>Support</h2>
+    <ul>
+      <li><strong>Contact:</strong> <a href="mailto:sbcwsb@gmail.com">sbcwsb@gmail.com</a></li>
+      <li><strong>Restore a purchase:</strong> tap <em>Restore Purchases</em> on the subscription screen, or in the app's Info (i) panel, while signed in with the same Apple ID you bought with.</li>
+      <li><strong>Redeem a code:</strong> tap <em>Redeem Code</em> in the same places, or redeem it in the App Store under your account.</li>
+      <li><strong>Cancel or change your plan:</strong> open Settings on your iPhone, tap your name, then Subscriptions. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+      <li><strong>Keep your presets and SKUs:</strong> use <em>Backup / Restore Presets</em> in the app to copy a backup code you can paste back later or on a new device.</li>
+    </ul>
+  </section>
+
+  <section class="card policy" id="privacy">
+    <span class="label">Legal</span>
+    <h2>Privacy Policy</h2>
+    <p class="muted"><strong>Effective date:</strong> December 7, 2026</p>
+    <p>This policy explains what information Interactive Margin Calculator ("the app") uses and why. The app is published by Sean Borchert.</p>
+
+    <h3>Information stored on your device</h3>
+    <p>Your saved SKUs, presets, cost inputs and calculations are stored only on your device. They are not sent to us, and the app does not require you to create an account.</p>
+
+    <h3>Purchases and subscriptions</h3>
+    <p>Purchases are processed by Apple through the App Store. We never see or store your name, email, or payment card details.</p>
+    <p>We use RevenueCat, a subscription management service, to confirm whether you have Pro access. To do this, RevenueCat receives an anonymous app user ID generated on your device, your App Store purchase and subscription history for this app, and basic technical information such as device type, operating system version, app version, and IP address. This information is used only to provide and restore your access and to give us aggregate sales reports. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
+
+    <h3>What we don't do</h3>
+    <ul>
+      <li>We don't sell your information or share it for advertising.</li>
+      <li>We don't track you across other companies' apps or websites.</li>
+      <li>We don't use third-party analytics in the app.</li>
+    </ul>
+
+    <h3>Children</h3>
+    <p>The app is a business tool and is not directed to children under 13. We do not knowingly collect information from children.</p>
+
+    <h3>Your choices</h3>
+    <p>You can delete all data stored on your device by deleting the app. To ask about purchase records held by RevenueCat, contact us at the address below.</p>
+
+    <h3>Changes to this policy</h3>
+    <p>If this policy changes, we will update the effective date above and post the new version on this page.</p>
+
+    <h3>Contact</h3>
+    <p>Questions about privacy: <a href="mailto:sbcwsb@gmail.com">sbcwsb@gmail.com</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  Interactive Margin Calculator · <a href="#privacy">Privacy Policy</a> · <a href="#support">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+</footer>
+
 </body>
 </html>
