@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Interactive Margin Calculator — Beverage Cost &amp; Margin Tool</title>
+<title>Interactive Margins™ — Pricing Tools for the Beverage Industry</title>
 <link rel="icon" type="image/png" href="images/favicon.png" />
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-<meta name="description" content="Interactive Margin Calculator for the beverage industry: find your true stripped cost, retail price and gross margin after deposit and tax." />
+<meta name="description" content="Interactive Margins makes pricing tools for the beverage industry: Interactive Margin Calculator for true cost, retail price and gross margin, and Max Profit for finding your most profitable price." />
 <style>
 :root{
   --slate-950:#020617;--slate-900:#0f172a;--slate-800:#1e293b;--slate-700:#334155;--slate-600:#475569;--slate-500:#64748b;--slate-400:#94a3b8;--slate-200:#e2e8f0;--slate-100:#f1f5f9;--slate-50:#f8fafc;
@@ -66,6 +66,18 @@ main .wrap{padding-top:24px;padding-bottom:48px;display:grid;gap:14px}
 .plan .price{font-size:22px;font-weight:800;margin-top:4px;color:var(--slate-900)}
 .plan .note{font-size:12.5px;color:var(--slate-500)}
 
+/* apps */
+section[id]{scroll-margin-top:72px}
+@media(max-width:700px){section[id]{scroll-margin-top:146px}}
+.apphead{display:flex;align-items:center;gap:14px}
+.apphead img{width:60px;height:60px;border-radius:14px;display:block;flex:none}
+.apphead h2{font-size:22px;line-height:1.2}
+.apphead .label{margin-bottom:4px}
+.appintro{margin-top:14px}
+.card .cta{margin-top:18px}
+.btn-indigo{background:var(--indigo-600);color:#fff}
+.btn-line{background:#fff;color:var(--indigo-700);border:1px solid var(--indigo-200)}
+
 .policy h3:first-of-type{margin-top:14px}
 footer{background:var(--slate-950);color:var(--slate-400);font-size:12.5px;text-align:center;padding:22px 20px}
 footer a{color:var(--slate-200)}
@@ -75,10 +87,11 @@ footer a{color:var(--slate-200)}
 
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><img src="images/logo.png" alt="Interactive Margins™ logo" width="32" height="32" />Interactive Margin Calculator</div>
+    <div class="brand"><img src="images/logo.png" alt="Interactive Margins™ logo" width="32" height="32" />Interactive Margins™</div>
     <nav class="nav">
       <a href="#calculator">Calculator</a>
       <a href="#pricing">Pricing</a>
+      <a href="#max-profit">Max Profit</a>
       <a href="#support">Support</a>
       <a href="#privacy">Privacy</a>
       <a href="#disclaimer">Disclaimer</a>
@@ -88,13 +101,13 @@ footer a{color:var(--slate-200)}
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Beverage Industry</div>
-    <h1>Interactive Margin Calculator</h1>
+    <div class="eyebrow">Pricing tools for the beverage industry</div>
+    <h1>Interactive Margins™</h1>
     <div class="tagline">Know your true cost. Protect your profit.</div>
-    <p class="lead">Strip container deposits and tax out of your invoice cost, then solve for retail price, gross margin, or the most you can pay. Built for beverage category management, pricing checks and quick SKU comparisons.</p>
+    <p class="lead">Two apps that take the guesswork out of pricing. Find your real cost after deposit and tax, set the right margin, and see how a price change could affect your weekly profit.</p>
     <div class="cta">
-      <a class="btn btn-amber" href="#calculator">Get the Calculator</a>
-      <a class="btn btn-ghost" href="#privacy">Privacy Policy</a>
+      <a class="btn btn-amber" href="https://apps.apple.com/app/id6843024951">Get the Calculator on the App Store</a>
+      <a class="btn btn-ghost" href="#max-profit">See Max Profit</a>
     </div>
   </div>
 </section>
@@ -103,8 +116,12 @@ footer a{color:var(--slate-200)}
 <div class="wrap">
 
   <section class="card" id="calculator">
-    <span class="label">The calculator</span>
-    <h2>Four tools in one app</h2>
+    <div class="apphead">
+      <img src="images/margin-calculator-icon.svg" alt="" width="60" height="60" />
+      <div><span class="label">iPhone and web</span><h2>Interactive Margin Calculator</h2></div>
+    </div>
+    <p class="appintro">Strip container deposits and tax out of your invoice cost, then solve for retail price, gross margin, or the most you can pay. Built for category management, pricing checks and quick SKU comparisons.</p>
+    <h3>Four tools in one app</h3>
     <ul>
       <li><strong>Retail:</strong> enter your full invoice cost and target margin to get the retail price, gross profit and markup.</li>
       <li><strong>Margin:</strong> enter your cost and selling price to see the gross margin you're actually making. Add a promotional price to see the saving and your margin on promotion.</li>
@@ -117,12 +134,15 @@ footer a{color:var(--slate-200)}
       <div><b>Retail price</b> = Stripped cost ÷ (1 − Gross margin)</div>
       <div><b>Markup</b> = (Retail price − Stripped cost) ÷ Stripped cost</div>
     </div>
-    <p style="margin-top:14px">Get it on iPhone from the Apple App Store, or use the <a href="https://app.interactivemargins.ca/">web version</a>.</p>
+    <div class="cta">
+      <a class="btn btn-indigo" href="https://apps.apple.com/app/id6843024951">Get it on the App Store</a>
+      <a class="btn btn-line" href="https://app.interactivemargins.ca/">Open the web version</a>
+    </div>
   </section>
 
   <section class="card" id="pricing">
     <span class="label">Pricing</span>
-    <h2>Plans</h2>
+    <h2>Interactive Margin Calculator plans</h2>
     <p>Every plan unlocks the full app: all four calculators, promotional pricing, unlimited saved SKUs, your own editable presets, CSV export and any currency. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
     <div class="plans">
       <div class="plan best">
@@ -144,11 +164,32 @@ footer a{color:var(--slate-200)}
     <p class="muted" style="margin-top:12px">Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
   </section>
 
+  <section class="card" id="max-profit">
+    <div class="apphead">
+      <img src="images/max-profit-icon.svg" alt="" width="60" height="60" />
+      <div><span class="label">Web</span><h2>Max Profit</h2></div>
+    </div>
+    <p class="appintro">A higher price earns more per unit but can sell fewer units. Max Profit weighs one against the other to estimate the price that earns you the most each week.</p>
+    <ul>
+      <li><strong>Test a price:</strong> see estimated units, profit per unit and weekly profit before you change the shelf tag.</li>
+      <li><strong>Best price:</strong> find the most profitable price within the limits you set.</li>
+      <li><strong>Sales log:</strong> measure how sensitive your shoppers are to price, using your own weekly sales.</li>
+      <li><strong>Save and share:</strong> save SKUs, and export to CSV or a PDF report.</li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-indigo" href="https://profit.interactivemargins.ca/">Open Max Profit</a>
+    </div>
+    <p class="muted" style="margin-top:12px">Results are estimates based on the numbers and price sensitivity you enter.</p>
+  </section>
+
   <section class="card" id="support">
     <span class="label">Help</span>
     <h2>Support</h2>
     <ul>
-      <li><strong>Contact:</strong> <a href="mailto:support@interactivemargins.ca">support@interactivemargins.ca</a></li>
+      <li><strong>Contact:</strong> <a href="mailto:support@interactivemargins.ca">support@interactivemargins.ca</a> for help with either app.</li>
+    </ul>
+    <h3>Interactive Margin Calculator on iPhone</h3>
+    <ul>
       <li><strong>Restore a purchase:</strong> tap <em>Restore Purchases</em> on the subscription screen, or in the app's Info (i) panel, while signed in with the same Apple ID you bought with.</li>
       <li><strong>Redeem a code:</strong> tap <em>Redeem Code</em> in the same places, or redeem it in the App Store under your account.</li>
       <li><strong>Cancel or change your plan:</strong> open Settings on your iPhone, tap your name, then Subscriptions. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
@@ -157,7 +198,7 @@ footer a{color:var(--slate-200)}
   </section>
 
   <section class="card policy" id="privacy">
-    <span class="label">Legal</span>
+    <span class="label">Interactive Margin Calculator</span>
     <h2>Privacy Policy</h2>
     <p class="muted"><strong>Effective date:</strong> December 7, 2026</p>
     <p>This policy explains what information Interactive Margin Calculator ("the app") uses and why. The app is provided by its developer ("we", "us").</p>
@@ -190,7 +231,7 @@ footer a{color:var(--slate-200)}
   </section>
 
   <section class="card policy" id="disclaimer">
-    <span class="label">Legal</span>
+    <span class="label">Interactive Margin Calculator</span>
     <h2>Disclaimer</h2>
     <p class="muted"><strong>Effective date:</strong> December 8, 2026</p>
     <p>Interactive Margin Calculator ("the app") is provided by its developer ("we", "us"). By using the app or this website, you agree to this disclaimer.</p>
@@ -225,7 +266,7 @@ footer a{color:var(--slate-200)}
 </main>
 
 <footer>
-  Interactive Margin Calculator · <a href="#privacy">Privacy Policy</a> · <a href="#disclaimer">Disclaimer</a> · <a href="#support">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+  © 2026 Sean Borchert (Interactive Margins™) · <a href="#privacy">Privacy Policy</a> · <a href="#disclaimer">Disclaimer</a> · <a href="#support">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
 </footer>
 
 </body>
