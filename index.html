@@ -253,6 +253,9 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .store-badge{display:inline-block;line-height:0;border-radius:10px}
 .store-badge img{height:54px;width:auto;display:block}
 .store-badge:focus-visible{outline:2px solid var(--amber-400);outline-offset:3px}
+.qr{display:none;margin-top:18px;align-items:center;gap:12px;color:var(--slate-200);font-size:12.5px;font-weight:600;max-width:300px;line-height:1.4}
+.qr img{width:76px;height:76px;border-radius:12px;border:1px solid rgba(255,255,255,.18);display:block}
+@media(min-width:900px) and (hover:hover){.qr{display:flex}}
 </style>
 </head>
 <body id="top">
@@ -280,6 +283,10 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
       <div class="cta">
         <a class="store-badge" href="https://apple.co/4lmljMx"><img src="images/app-store-badge.svg" alt="Download Interactive Margin Calculator on the App Store" width="162" height="54" /></a>
         <a class="btn btn-ghost" href="#max-profit">Explore Max Profit</a>
+      </div>
+      <div class="qr">
+        <img src="images/app-store-qr.png" alt="QR code to download Interactive Margin Calculator on the App Store" width="76" height="76" />
+        <span>Scan with your iPhone camera to get the Calculator</span>
       </div>
       <ul class="trust">
         <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7-day free trial</li>
