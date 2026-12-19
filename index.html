@@ -318,6 +318,20 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
   .promo-tag,.promo-more{display:none}
   .promo-text{flex-basis:100%;text-align:center;font-size:13.5px}
 }
+/* demo video */
+.demo{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px;border-radius:20px;background:radial-gradient(90% 90% at 75% 60%,#312e81 0%,var(--indigo-950) 50%,var(--slate-950) 100%);color:#fff;overflow:hidden}
+.demo-eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-300)}
+.demo h2{margin-top:8px;font-size:clamp(26px,3.6vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.demo p{margin-top:12px;color:var(--slate-200);font-size:15.5px;max-width:46ch}
+.demo-steps{list-style:none;margin-top:18px;display:grid;gap:10px}
+.demo-steps li{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:14.5px}
+.demo-steps span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--amber-400);color:var(--slate-950);font-weight:800;font-size:13px;flex:none}
+.demo-link{display:inline-block;margin-top:20px;color:var(--amber-300);font-weight:800}
+.demo-media{position:relative;justify-self:center;width:100%;max-width:330px}
+.demo-video{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);background:#0b1024}
+.demo-toggle{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(2,6,23,.6);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.demo-toggle:focus-visible{outline:2px solid var(--amber-400);outline-offset:2px}
+@media(max-width:760px){.demo{grid-template-columns:1fr;padding:24px}.demo-media{max-width:280px}}
 </style>
 </head>
 <body id="top">
@@ -381,6 +395,24 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
     <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>Works in any currency</li>
   </ul>
 
+
+  <section class="demo reveal" id="demo" aria-labelledby="demo-title">
+    <div class="demo-copy">
+      <div class="demo-eyebrow">See it in action</div>
+      <h2 id="demo-title">Price a product in seconds.</h2>
+      <p>Pick a preset, enter your invoice cost and set your margin. Interactive Margin Calculator strips out deposit and tax and gives you the retail price, profit and markup as you type.</p>
+      <ul class="demo-steps">
+        <li><span>1</span>Pick a preset or enter your cost</li>
+        <li><span>2</span>Set your target margin</li>
+        <li><span>3</span>Get your retail price instantly</li>
+      </ul>
+      <a class="demo-link" href="#calculator">Explore the Margin Calculator →</a>
+    </div>
+    <div class="demo-media">
+      <video class="demo-video" src="images/margin-calculator-demo.mp4" poster="images/margin-calculator-demo-poster.jpg" muted loop playsinline preload="metadata" width="720" height="1280" aria-label="Video: Interactive Margin Calculator pricing a product, checking a promo and finding the most you can pay"></video>
+      <button type="button" class="demo-toggle" aria-label="Pause video">Pause</button>
+    </div>
+  </section>
 
   <section class="card app reveal" id="calculator">
     <div class="app-hero">
@@ -760,6 +792,19 @@ openFromHash();
       else{em.textContent=code;}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('.demo-video'),b=document.querySelector('.demo-toggle');if(!v||!b)return;
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)'),userPaused=mq.matches,visible=false;
+  function label(){var p=v.paused;b.textContent=p?'Play':'Pause';b.setAttribute('aria-label',p?'Play video':'Pause video');}
+  function sync(){if(visible&&!userPaused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else{v.pause();}label();}
+  b.addEventListener('click',function(){userPaused=!v.paused;if(v.paused){userPaused=false;}sync();});
+  v.addEventListener('play',label);v.addEventListener('pause',label);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;sync();},{threshold:.35}).observe(v);}else{visible=true;sync();}
+  if(mq.addEventListener)mq.addEventListener('change',function(e){userPaused=e.matches;sync();});
+  label();
 })();
 </script>
 </body>
