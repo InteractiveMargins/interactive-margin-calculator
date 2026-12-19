@@ -332,6 +332,13 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .demo-toggle{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(2,6,23,.6);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .demo-toggle:focus-visible{outline:2px solid var(--amber-400);outline-offset:2px}
 @media(max-width:760px){.demo{grid-template-columns:1fr;padding:24px}.demo-media{max-width:280px}}
+.checks{list-style:none;margin-top:12px!important;padding:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px!important}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks .ck{flex:none;width:22px;height:22px;border-radius:50%;background:#ecfdf5;color:#059669;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.checks .ck svg{width:13px;height:13px}
+.checks strong{display:block;font-size:14.5px;color:var(--slate-900)}
+.checks p{margin-top:1px;font-size:13.5px!important;line-height:1.5}
+@media(max-width:620px){.checks{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -442,7 +449,14 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
       <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><div><strong>Margin</strong><p>Enter your cost and selling price to see the gross margin you're actually making. Add a promotional price to see the saving and your margin on promotion.</p></div></div>
       <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><strong>Cost</strong><p>Enter a selling price and target margin to find the most you can pay on the invoice.</p></div></div>
     </div>
-    <details class="math"><summary>See the math</summary>
+        <h3 class="sub">Built for retail pricing</h3>
+    <ul class="checks">
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Tax, deposit or neither</strong><p>Leave either one out and the math still works.</p></div></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Save your products as presets</strong><p>Load a product's cost, deposit, tax and margin in one tap.</p></div></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Sale and regular margins side by side</strong><p>See your promo margin next to your regular one, plus the saving in dollars and percent.</p></div></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Clean and fast</strong><p>Built for retail pricing, with nothing in the way.</p></div></li>
+    </ul>
+<details class="math"><summary>See the math</summary>
     <div class="formula">
       <div><b>Stripped cost</b> = (Full cost − Deposit) ÷ (1 + Tax rate)</div>
       <div><b>Retail price</b> = Stripped cost ÷ (1 − Gross margin)</div>
