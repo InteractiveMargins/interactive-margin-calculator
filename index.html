@@ -68,8 +68,7 @@ main .wrap{padding-top:24px;padding-bottom:48px;display:grid;gap:14px}
 
 /* apps */
 section[id],.pricing[id]{scroll-margin-top:72px}
-.pricing{margin-top:20px;padding-top:4px;border-top:1px solid var(--slate-200)}
-.pricing p{margin-top:4px}
+
 @media(max-width:700px){section[id],.pricing[id]{scroll-margin-top:146px}}
 .apphead{display:flex;align-items:center;gap:14px}
 .apphead img{width:60px;height:60px;border-radius:14px;display:block;flex:none}
@@ -79,6 +78,22 @@ section[id],.pricing[id]{scroll-margin-top:72px}
 .card .cta{margin-top:18px}
 .btn-indigo{background:var(--indigo-600);color:#fff}
 .btn-line{background:#fff;color:var(--indigo-700);border:1px solid var(--indigo-200)}
+
+
+/* product cards */
+.card.app{padding:0;overflow:hidden;border-color:var(--slate-300,#cbd5e1)}
+.card.app .apphead{background:linear-gradient(135deg,var(--slate-950),var(--indigo-950) 60%,var(--slate-900));padding:26px 24px;gap:18px}
+.card.app .apphead img{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card.app .apphead h2{color:#fff;font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.02em}
+.card.app .apphead .label{background:rgba(251,191,36,.15);color:var(--amber-300)}
+.appbody{padding:22px 24px 24px}
+.appbody .appintro{margin-top:0;font-size:15.5px;color:var(--slate-700,#334155)}
+.pricing{margin-top:22px;background:var(--indigo-50);border:1px solid #e0e7ff;border-radius:14px;padding:18px}
+.pricing h3{margin-top:0;font-size:16px;color:var(--indigo-700)}
+.pricing p{margin-top:4px}
+.pricing .plan{background:#fff}
+.pricing .plan.best{background:#fffbeb}
+.pricing .cta{margin-top:16px}
 
 .policy h3:first-of-type{margin-top:14px}
 footer{background:var(--slate-950);color:var(--slate-400);font-size:12.5px;text-align:center;padding:22px 20px}
@@ -117,11 +132,12 @@ footer a{color:var(--slate-200)}
 <main>
 <div class="wrap">
 
-  <section class="card" id="calculator">
+  <section class="card app" id="calculator">
     <div class="apphead">
       <img src="images/margin-calculator-icon.svg" alt="" width="60" height="60" />
       <div><span class="label">iPhone and web</span><h2>Interactive Margin Calculator</h2></div>
     </div>
+    <div class="appbody">
     <p class="appintro">Strip container deposits and tax out of your invoice cost, then solve for retail price, gross margin, or the most you can pay. Built for category management, pricing checks and quick SKU comparisons.</p>
     <h3>Four tools in one app</h3>
     <ul>
@@ -137,7 +153,7 @@ footer a{color:var(--slate-200)}
       <div><b>Markup</b> = (Retail price − Stripped cost) ÷ Stripped cost</div>
     </div>
     <div class="pricing" id="pricing">
-      <h3>Plans</h3>
+      <h3>Plans &amp; pricing</h3>
       <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
       <div class="plans">
         <div class="plan best">
@@ -156,19 +172,21 @@ footer a{color:var(--slate-200)}
           <div class="note">One-time purchase. No subscription.</div>
         </div>
       </div>
-    </div>
     <div class="cta">
       <a class="btn btn-indigo" href="https://apps.apple.com/app/id6843024951">Get it on the App Store</a>
       <a class="btn btn-line" href="https://app.interactivemargins.ca/">Open the web version</a>
     </div>
     <p class="muted" style="margin-top:12px">Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
+    </div>
+    </div>
   </section>
 
-  <section class="card" id="max-profit">
+  <section class="card app" id="max-profit">
     <div class="apphead">
       <img src="images/max-profit-icon.svg" alt="" width="60" height="60" />
       <div><span class="label">Web · iPhone coming soon</span><h2>Max Profit</h2></div>
     </div>
+    <div class="appbody">
     <p class="appintro">A higher price earns more per unit but can sell fewer units. Max Profit weighs one against the other to estimate the price that earns you the most each week.</p>
     <h3>Four tools in one app</h3>
     <ul>
@@ -184,7 +202,7 @@ footer a{color:var(--slate-200)}
       <div><b>Weekly profit</b> = Profit per unit × Units per week</div>
     </div>
     <div class="pricing" id="max-profit-pricing">
-      <h3>Plans</h3>
+      <h3>Plans &amp; pricing</h3>
       <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
       <div class="plans">
         <div class="plan best">
@@ -203,11 +221,12 @@ footer a{color:var(--slate-200)}
           <div class="note">One-time purchase. No subscription.</div>
         </div>
       </div>
-    </div>
     <div class="cta">
       <a class="btn btn-indigo" href="https://profit.interactivemargins.ca/">Open Max Profit</a>
     </div>
     <p class="muted" style="margin-top:12px">Results are estimates based on the numbers and price sensitivity you enter. Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
+    </div>
+    </div>
   </section>
 
   <section class="card" id="support">
