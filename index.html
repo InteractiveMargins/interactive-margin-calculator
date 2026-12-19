@@ -260,6 +260,11 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .store-badge-sm img{height:48px}
 .soon-box{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;box-sizing:border-box;border-radius:10px;background:var(--slate-900);border:1px solid var(--slate-400);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:default}
 .soon-box svg{width:18px;height:18px;color:var(--amber-300);flex:none}
+.hero .cta{align-items:flex-end;gap:18px}
+.cta-item{display:flex;flex-direction:column;gap:8px}
+.cta-cap{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo-200)}
+.cta-cap img{width:16px;height:16px;border-radius:4px}
+.hero-ghost{height:54px;display:inline-flex;align-items:center;box-sizing:border-box}
 </style>
 </head>
 <body id="top">
@@ -285,8 +290,14 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
       <h1>Know your true cost.<br /><span class="grad">Protect your profit.</span></h1>
       <p class="lead">Two apps from Interactive Margins™ that take the guesswork out of pricing. Find your real cost after deposit and tax, set the right margin, and see how a price change could move your weekly profit.</p>
       <div class="cta">
-        <a class="btn btn-ghost" href="#calculator">Explore the Margin Calculator</a>
-        <a class="btn btn-ghost" href="#max-profit">Explore Max Profit</a>
+        <div class="cta-item">
+          <span class="cta-cap"><img src="images/margin-calculator-icon.svg" alt="" width="16" height="16" />Margin Calculator · iPhone</span>
+          <a class="store-badge" href="https://apple.co/4lmljMx"><img src="images/app-store-badge.svg" alt="Download Interactive Margin Calculator on the App Store" width="162" height="54" /></a>
+        </div>
+        <div class="cta-item">
+          <span class="cta-cap"><img src="images/max-profit-icon.svg" alt="" width="16" height="16" />Max Profit · Web</span>
+          <a class="btn btn-ghost hero-ghost" href="#max-profit">Explore Max Profit</a>
+        </div>
       </div>
       <ul class="trust">
         <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7-day free trial</li>
