@@ -287,11 +287,45 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .offer-chip{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:#fde68a;font-size:12.5px;font-weight:700}
 .offer-chip:hover{text-decoration:none;background:rgba(251,191,36,.2)}
 .offer-chip span{background:var(--amber-400);color:var(--slate-950);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+/* v3 focus pass */
+.hero .wrap.hero-grid{padding-top:64px;padding-bottom:64px}
+.hero p.lead{font-size:17px;max-width:44ch}
+.trust-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding:14px 18px;margin:0;border:1px solid var(--slate-200);border-radius:14px;background:#fff}
+.trust-strip li{color:var(--slate-700)}
+.trust-strip .ic{color:var(--indigo-600)}
+.features.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.features.three .feat:last-child{grid-column:auto}
+@media(max-width:760px){.features.three{grid-template-columns:1fr}}
+.math{margin-top:16px}
+.math summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--indigo-700)}
+.math summary::-webkit-details-marker{display:none}
+.math summary::after{content:"+";font-size:15px}
+.math[open] summary::after{content:"\2212"}
+.promo{background:linear-gradient(90deg,#fbbf24,#fcd34d);color:var(--slate-950)}
+.promo-in{display:flex;align-items:center;gap:12px;padding-top:7px;padding-bottom:7px;font-size:13px;flex-wrap:wrap;justify-content:center}
+.promo-tag{background:var(--slate-950);color:var(--amber-300);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.promo s{opacity:.65}
+.promo-code{display:inline-flex;gap:6px;align-items:center;border:1px dashed rgba(2,6,23,.5);background:rgba(255,255,255,.35);border-radius:8px;padding:3px 9px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
+.promo-code strong{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em}
+.promo-code em{font-style:normal;font-weight:800;font-size:11.5px;text-decoration:underline}
+.promo-go{color:var(--slate-950);font-weight:800}
+.promo-x{background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:var(--slate-950);padding:0 4px;margin-left:4px}
+.promo-x:focus-visible,.promo-code:focus-visible,.promo-go:focus-visible{outline:2px solid var(--slate-950);outline-offset:2px}
+@media(max-width:700px){.promo-text{flex-basis:100%;text-align:center}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="promo" id="offer" data-offer role="region" aria-label="Limited-time offer">
+  <div class="wrap promo-in">
+    <span class="promo-tag">Offer</span>
+    <span class="promo-text"><strong>50% off your first year</strong> of Interactive Margin Calculator, <s>$9.99</s> $4.99. Ends May 31, 2027.</span>
+    <button type="button" class="promo-code" data-copy="LINKEDIN50" aria-label="Copy offer code LINKEDIN50"><strong>LINKEDIN50</strong><em>Copy</em></button>
+    <a class="promo-go" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6843024951&amp;code=LINKEDIN50">Redeem →</a>
+    <button type="button" class="promo-x" aria-label="Dismiss offer">&times;</button>
+  </div>
+</div>
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/logo.png" alt="" width="32" height="32" />Interactive Margins™</a>
@@ -308,10 +342,9 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <a class="offer-chip" href="#offer" data-offer><span>New</span>50% off your first year of the Calculator →</a>
       <div class="eyebrow">Pricing tools for the beverage industry</div>
       <h1>Know your true cost.<br /><span class="grad">Protect your profit.</span></h1>
-      <p class="lead">Two apps from Interactive Margins™ that take the guesswork out of pricing. Find your real cost after deposit and tax, set the right margin, and see how a price change could move your weekly profit.</p>
+      <p class="lead">Two pricing apps that find your real cost and the price that earns you the most.</p>
       <div class="cta">
         <div class="cta-item">
           <span class="cta-cap"><img src="images/margin-calculator-icon.svg" alt="" width="16" height="16" />Margin Calculator · iPhone</span>
@@ -322,12 +355,6 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
           <a class="btn btn-ghost hero-ghost" href="#max-profit">Explore Max Profit</a>
         </div>
       </div>
-      <ul class="trust">
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7-day free trial</li>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/></svg>No account needed</li>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your data stays on your device</li>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>Works in any currency</li>
-      </ul>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="glow"></div>
@@ -341,20 +368,13 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 
 <main id="main" tabindex="-1">
 <div class="wrap">
+  <ul class="trust trust-strip" aria-label="Highlights">
+    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7-day free trial</li>
+    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/></svg>No account needed</li>
+    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your data stays on your device</li>
+    <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>Works in any currency</li>
+  </ul>
 
-  <section class="offer" id="offer" data-offer aria-labelledby="offer-title">
-    <a class="offer-art" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6843024951&amp;code=LINKEDIN50"><img src="images/offer-banner.jpg" alt="New offer for Interactive Margin Calculator, download on the App Store" width="960" height="540" /></a>
-    <div class="offer-body">
-      <div class="offer-eyebrow">Limited-time offer · Ends May 31, 2027</div>
-      <h2 id="offer-title">50% off your first year</h2>
-      <p>Get Interactive Margin Calculator Yearly for <strong><s>$9.99</s> $4.99</strong> your first year, then $9.99 a year.</p>
-      <div class="offer-actions">
-        <a class="btn btn-amber" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6843024951&amp;code=LINKEDIN50">Redeem offer</a>
-        <button type="button" class="code-chip" data-copy="LINKEDIN50" aria-label="Copy offer code LINKEDIN50"><span>Code</span><strong>LINKEDIN50</strong><em>Copy</em></button>
-      </div>
-      <p class="offer-fine">Redeem on iPhone or iPad. Or open the App Store, tap your profile picture, then Redeem Gift Card or Code. Applies to the Yearly plan, while codes last. Renews at $9.99 a year unless cancelled.</p>
-    </div>
-  </section>
 
   <section class="card app reveal" id="calculator">
     <div class="app-hero">
@@ -376,20 +396,19 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
     </div>
     </div>
     <div class="appbody">
-    <h3 class="sub">Four tools in one app</h3>
-    <div class="features">
+    <h3 class="sub">What it does</h3>
+    <div class="features three">
       <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><strong>Retail</strong><p>Enter your full invoice cost and target margin to get the retail price, gross profit and markup.</p></div></div>
       <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><div><strong>Margin</strong><p>Enter your cost and selling price to see the gross margin you're actually making. Add a promotional price to see the saving and your margin on promotion.</p></div></div>
       <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><strong>Cost</strong><p>Enter a selling price and target margin to find the most you can pay on the invoice.</p></div></div>
-      <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><div><strong>Calculator</strong><p>A standard calculator that can send its result straight to the Retail and Margin tabs.</p></div></div>
-      <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></span><div><strong>Any currency</strong><p>Pick your currency from the top bar and every amount in the app updates.</p></div></div>
     </div>
-    <h3 class="sub">The math, in plain sight</h3>
+    <details class="math"><summary>See the math</summary>
     <div class="formula">
       <div><b>Stripped cost</b> = (Full cost − Deposit) ÷ (1 + Tax rate)</div>
       <div><b>Retail price</b> = Stripped cost ÷ (1 − Gross margin)</div>
       <div><b>Markup</b> = (Retail price − Stripped cost) ÷ Stripped cost</div>
     </div>
+    </details>
     <div class="pricing" id="pricing">
       <h3>Plans &amp; pricing</h3>
       <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime. Tap a plan for details.</p>
@@ -443,20 +462,19 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
     </div>
     </div>
     <div class="appbody">
-    <h3 class="sub">Four tools in one app</h3>
-    <div class="features">
+    <h3 class="sub">What it does</h3>
+    <div class="features three">
       <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div><strong>Test a price</strong><p>See estimated units, profit per unit and weekly profit before you change the shelf tag.</p></div></div>
       <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><div><strong>Best price</strong><p>Find the most profitable price within the limits you set.</p></div></div>
-      <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span><div><strong>Sales log</strong><p>Measure how sensitive your shoppers are to price, using your own weekly sales.</p></div></div>
-      <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg></span><div><strong>Save and share</strong><p>Save SKUs, and export to CSV or a PDF report.</p></div></div>
-      <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></span><div><strong>Any currency</strong><p>Pick your currency from the top bar and every amount in the app updates.</p></div></div>
+      <div class="feat"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span><div><strong>Sales log and reports</strong><p>Measure price sensitivity from your own weekly sales, then export to CSV or a PDF report.</p></div></div>
     </div>
-    <h3 class="sub">The math, in plain sight</h3>
+    <details class="math"><summary>See the math</summary>
     <div class="formula">
       <div><b>True cost</b> = (Stripped cost − Rebate) ÷ (1 − Breakage %)</div>
       <div><b>Profit per unit</b> = Price × (1 − Card fee %) − True cost</div>
       <div><b>Weekly profit</b> = Profit per unit × Units per week</div>
     </div>
+    </details>
     <div class="pricing" id="max-profit-pricing">
       <h3>Plans &amp; pricing</h3>
       <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime. Tap a plan for details.</p>
@@ -484,7 +502,7 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
       <div class="soon-box" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Coming soon to the App Store</div>
       <a class="btn btn-line" href="https://profit.interactivemargins.ca/">Open the web version</a>
     </div>
-    <p class="muted" style="margin-top:12px">Results are estimates based on the numbers and price sensitivity you enter. Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
+    <p class="muted" style="margin-top:12px">Results are estimates based on the numbers and price sensitivity you enter. Prices are in Canadian dollars and apply when Max Profit launches on the App Store, which will show the equivalent price in your country. Once available, payment is charged to your Apple ID, and subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
     </div>
     </div>
   </section>
@@ -725,6 +743,7 @@ openFromHash();
 (function(){
   /* hide the LINKEDIN50 offer after it ends: May 31, 2027, end of day Mountain time */
   if(Date.now()>Date.parse('2027-06-01T06:00:00Z')){document.querySelectorAll('[data-offer]').forEach(function(e){e.remove();});}
+  var px=document.querySelector('.promo-x');if(px){try{if(sessionStorage.getItem('promoHidden')){var p=document.getElementById('offer');if(p)p.remove();}}catch(e){}px.addEventListener('click',function(){var p=document.getElementById('offer');if(p)p.remove();try{sessionStorage.setItem('promoHidden','1')}catch(e){}});}
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
       var em=b.querySelector('em'),code=b.getAttribute('data-copy');
