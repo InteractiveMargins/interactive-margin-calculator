@@ -111,6 +111,11 @@ main:focus{outline:none}
   .nav a{white-space:nowrap}
   section[id],.pricing[id]{scroll-margin-top:72px}
 }
+.app-hero{background:radial-gradient(110% 70% at 50% 62%,#312e81 0%,var(--indigo-950) 48%,var(--slate-950) 100%);color:#fff}
+.card.app .app-hero .apphead{background:none;padding-bottom:0}
+.hero-intro{padding:14px 24px 0;color:var(--slate-200)!important;font-size:15.5px!important;max-width:62ch}
+.app-hero .gallery{margin:0;background:none;padding-top:28px}
+.card.app .appbody>h3:first-child{margin-top:0}
 /* screenshot gallery: scroll-linked showcase */
 .gallery{position:relative;margin:22px -24px 6px;padding:34px 0 30px;background:radial-gradient(120% 90% at 50% 0%,#312e81 0%,var(--indigo-950) 45%,var(--slate-950) 100%);overflow:hidden}
 .gallery::before{content:"";position:absolute;inset:auto 10% -40% 10%;height:70%;background:radial-gradient(closest-side,rgba(251,191,36,.18),transparent);pointer-events:none}
@@ -206,12 +211,12 @@ footer a{color:var(--slate-200)}
 <div class="wrap">
 
   <section class="card app" id="calculator">
+    <div class="app-hero">
     <div class="apphead">
       <img src="images/margin-calculator-icon.svg" alt="" width="60" height="60" />
       <div><span class="label">iPhone and web</span><h2>Interactive Margin Calculator</h2></div>
     </div>
-    <div class="appbody">
-    <p class="appintro">Strip container deposits and tax out of your invoice cost, then solve for retail price, gross margin, or the most you can pay. Built for category management, pricing checks and quick SKU comparisons.</p>
+    <p class="hero-intro">Strip container deposits and tax out of your invoice cost, then solve for retail price, gross margin, or the most you can pay. Built for category management, pricing checks and quick SKU comparisons.</p>
     <div class="gallery" aria-label="Interactive Margin Calculator screenshots">
       <div class="gallery-viewport"><div class="shots">
         <button type="button" class="shot" data-full="images/screens/margin-calculator/1-margin.jpg" aria-label="View screenshot: Know your real margin"><img src="images/screens/margin-calculator/1-margin-thumb.jpg" alt="Interactive Margin Calculator screenshot: Know your real margin" width="320" height="695" loading="lazy" /></button>
@@ -223,6 +228,8 @@ footer a{color:var(--slate-200)}
       </div></div>
       <div class="gal-hint">Tap any screen to enlarge</div>
     </div>
+    </div>
+    <div class="appbody">
     <h3>Four tools in one app</h3>
     <ul>
       <li><strong>Retail:</strong> enter your full invoice cost and target margin to get the retail price, gross profit and markup.</li>
@@ -269,12 +276,12 @@ footer a{color:var(--slate-200)}
   </section>
 
   <section class="card app" id="max-profit">
+    <div class="app-hero">
     <div class="apphead">
       <img src="images/max-profit-icon.svg" alt="" width="60" height="60" />
       <div><span class="label">Web · iPhone coming soon</span><h2>Max Profit</h2></div>
     </div>
-    <div class="appbody">
-    <p class="appintro">A higher price earns more per unit but can sell fewer units. Max Profit weighs one against the other to estimate the price that earns you the most each week.</p>
+    <p class="hero-intro">A higher price earns more per unit but can sell fewer units. Max Profit weighs one against the other to estimate the price that earns you the most each week.</p>
     <div class="gallery" data-dir="rtl" aria-label="Max Profit screenshots">
       <div class="gallery-viewport"><div class="shots">
         <button type="button" class="shot" data-full="images/screens/max-profit/1-true-cost.jpg" aria-label="View screenshot: Know your true cost"><img src="images/screens/max-profit/1-true-cost-thumb.jpg" alt="Max Profit screenshot: Know your true cost" width="320" height="695" loading="lazy" /></button>
@@ -286,6 +293,8 @@ footer a{color:var(--slate-200)}
       </div></div>
       <div class="gal-hint">Tap any screen to enlarge</div>
     </div>
+    </div>
+    <div class="appbody">
     <h3>Four tools in one app</h3>
     <ul>
       <li><strong>Test a price:</strong> see estimated units, profit per unit and weekly profit before you change the shelf tag.</li>
