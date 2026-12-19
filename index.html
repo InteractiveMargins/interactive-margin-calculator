@@ -106,6 +106,12 @@ section[id],.pricing[id]{scroll-margin-top:72px}
 .pricing .hint{font-size:12px;color:var(--slate-500);margin-top:8px}
 
 
+.policy-more{margin-top:12px}
+.policy-more summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:var(--indigo-50);border:1px solid #e0e7ff;color:var(--indigo-700);font-weight:800;font-size:13.5px;list-style:none}
+.policy-more summary::-webkit-details-marker{display:none}
+.policy-more summary::after{content:"+";font-size:16px;line-height:1}
+.policy-more[open] summary::after{content:"\2212"}
+.policy-more[open] summary{margin-bottom:4px}
 .policy h3:first-of-type{margin-top:14px}
 footer{background:var(--slate-950);color:var(--slate-400);font-size:12.5px;text-align:center;padding:22px 20px}
 footer a{color:var(--slate-200)}
@@ -265,65 +271,71 @@ footer a{color:var(--slate-200)}
     <span class="label">Interactive Margin Calculator</span>
     <h2>Privacy Policy</h2>
     <p class="muted"><strong>Effective date:</strong> December 7, 2026</p>
-    <p>This policy explains what information Interactive Margin Calculator ("the app") uses and why. The app is provided by its developer ("we", "us").</p>
+    <details class="policy-more">
+      <summary>Read the full privacy policy</summary>
+      <p>This policy explains what information Interactive Margin Calculator ("the app") uses and why. The app is provided by its developer ("we", "us").</p>
 
-    <h3>Information stored on your device</h3>
-    <p>Your saved SKUs, presets, cost inputs and calculations are stored only on your device. They are not sent to us, and the app does not require you to create an account.</p>
+      <h3>Information stored on your device</h3>
+      <p>Your saved SKUs, presets, cost inputs and calculations are stored only on your device. They are not sent to us, and the app does not require you to create an account.</p>
 
-    <h3>Purchases and subscriptions</h3>
-    <p>Purchases are processed by Apple through the App Store. We never see or store your name, email, or payment card details.</p>
-    <p>We use RevenueCat, a subscription management service, to confirm whether you have an active subscription or purchase. To do this, RevenueCat receives an anonymous app user ID generated on your device, your App Store purchase and subscription history for this app, and basic technical information such as device type, operating system version, app version, and IP address. This information is used only to provide and restore your access and to give us aggregate sales reports. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
+      <h3>Purchases and subscriptions</h3>
+      <p>Purchases are processed by Apple through the App Store. We never see or store your name, email, or payment card details.</p>
+      <p>We use RevenueCat, a subscription management service, to confirm whether you have an active subscription or purchase. To do this, RevenueCat receives an anonymous app user ID generated on your device, your App Store purchase and subscription history for this app, and basic technical information such as device type, operating system version, app version, and IP address. This information is used only to provide and restore your access and to give us aggregate sales reports. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
 
-    <h3>What we don't do</h3>
-    <ul>
-      <li>We don't sell your information or share it for advertising.</li>
-      <li>We don't track you across other companies' apps or websites.</li>
-      <li>We don't use third-party analytics in the app.</li>
-    </ul>
+      <h3>What we don't do</h3>
+      <ul>
+        <li>We don't sell your information or share it for advertising.</li>
+        <li>We don't track you across other companies' apps or websites.</li>
+        <li>We don't use third-party analytics in the app.</li>
+      </ul>
 
-    <h3>Children</h3>
-    <p>The app is a business tool and is not directed to children under 13. We do not knowingly collect information from children.</p>
+      <h3>Children</h3>
+      <p>The app is a business tool and is not directed to children under 13. We do not knowingly collect information from children.</p>
 
-    <h3>Your choices</h3>
-    <p>You can delete all data stored on your device by deleting the app. To ask about purchase records held by RevenueCat, contact us at the address below.</p>
+      <h3>Your choices</h3>
+      <p>You can delete all data stored on your device by deleting the app. To ask about purchase records held by RevenueCat, contact us at the address below.</p>
 
-    <h3>Changes to this policy</h3>
-    <p>If this policy changes, we will update the effective date above and post the new version on this page.</p>
+      <h3>Changes to this policy</h3>
+      <p>If this policy changes, we will update the effective date above and post the new version on this page.</p>
 
-    <h3>Contact</h3>
-    <p>Questions about privacy: <a href="mailto:support@interactivemargins.ca">support@interactivemargins.ca</a></p>
+      <h3>Contact</h3>
+      <p>Questions about privacy: <a href="mailto:support@interactivemargins.ca">support@interactivemargins.ca</a></p>
+    </details>
   </section>
 
   <section class="card policy" id="disclaimer">
     <span class="label">Interactive Margin Calculator</span>
     <h2>Disclaimer</h2>
     <p class="muted"><strong>Effective date:</strong> December 8, 2026</p>
-    <p>Interactive Margin Calculator ("the app") is provided by its developer ("we", "us"). By using the app or this website, you agree to this disclaimer.</p>
+    <details class="policy-more">
+      <summary>Read the full disclaimer</summary>
+      <p>Interactive Margin Calculator ("the app") is provided by its developer ("we", "us"). By using the app or this website, you agree to this disclaimer.</p>
 
-    <h3>A calculation tool only</h3>
-    <p>The app is a calculator. It performs arithmetic on the numbers you enter, such as cost, deposit, tax rate, margin and selling price, and shows the results. It does not provide financial, accounting, tax, legal or business advice, and nothing in the app or on this website should be relied on as such advice.</p>
+      <h3>A calculation tool only</h3>
+      <p>The app is a calculator. It performs arithmetic on the numbers you enter, such as cost, deposit, tax rate, margin and selling price, and shows the results. It does not provide financial, accounting, tax, legal or business advice, and nothing in the app or on this website should be relied on as such advice.</p>
 
-    <h3>Your decisions are your own</h3>
-    <p>You are solely responsible for the prices you set, the products you buy, the costs you agree to and any other business or financial decision you make, whether or not you used the app to help you. Before acting on a result, check it against your own invoices, records and requirements, and consult a qualified professional where appropriate.</p>
+      <h3>Your decisions are your own</h3>
+      <p>You are solely responsible for the prices you set, the products you buy, the costs you agree to and any other business or financial decision you make, whether or not you used the app to help you. Before acting on a result, check it against your own invoices, records and requirements, and consult a qualified professional where appropriate.</p>
 
-    <h3>Accuracy of results</h3>
-    <p>Results are only as accurate as the information you enter. Calculations are rounded for display, and the app relies on the deposit amounts and tax rates you provide. Deposit, tax and pricing rules, including any minimum or regulated pricing that applies to certain beverages, vary by location and change over time. The app does not know or apply the rules where you operate, and you are responsible for complying with them.</p>
+      <h3>Accuracy of results</h3>
+      <p>Results are only as accurate as the information you enter. Calculations are rounded for display, and the app relies on the deposit amounts and tax rates you provide. Deposit, tax and pricing rules, including any minimum or regulated pricing that applies to certain beverages, vary by location and change over time. The app does not know or apply the rules where you operate, and you are responsible for complying with them.</p>
 
-    <h3>No warranty</h3>
-    <p>The app and this website are provided "as is" and "as available", without warranties of any kind, whether express or implied, including warranties of accuracy, completeness, reliability, fitness for a particular purpose or uninterrupted operation, to the extent permitted by law. Saved SKUs and presets are stored only on your device and may be lost if the app is deleted or your device is reset; keep your own backup.</p>
+      <h3>No warranty</h3>
+      <p>The app and this website are provided "as is" and "as available", without warranties of any kind, whether express or implied, including warranties of accuracy, completeness, reliability, fitness for a particular purpose or uninterrupted operation, to the extent permitted by law. Saved SKUs and presets are stored only on your device and may be lost if the app is deleted or your device is reset; keep your own backup.</p>
 
-    <h3>Limitation of liability</h3>
-    <p>To the maximum extent permitted by applicable law, the developer of Interactive Margin Calculator will not be liable for any loss or damage arising from your use of, or inability to use, the app or this website, or from any decision made or action taken in reliance on them. This includes lost profits, lost revenue, pricing errors, inventory or purchasing losses, lost data, and any indirect, incidental, special or consequential damages, even if we were told such loss was possible. Where liability cannot be excluded, our total liability is limited to the amount you paid for the app in the 12 months before the claim.</p>
-    <p>Some jurisdictions do not allow certain warranties or liabilities to be excluded, so some of the above may not apply to you. Nothing in this disclaimer limits any rights you have under consumer protection laws that cannot be waived.</p>
+      <h3>Limitation of liability</h3>
+      <p>To the maximum extent permitted by applicable law, the developer of Interactive Margin Calculator will not be liable for any loss or damage arising from your use of, or inability to use, the app or this website, or from any decision made or action taken in reliance on them. This includes lost profits, lost revenue, pricing errors, inventory or purchasing losses, lost data, and any indirect, incidental, special or consequential damages, even if we were told such loss was possible. Where liability cannot be excluded, our total liability is limited to the amount you paid for the app in the 12 months before the claim.</p>
+      <p>Some jurisdictions do not allow certain warranties or liabilities to be excluded, so some of the above may not apply to you. Nothing in this disclaimer limits any rights you have under consumer protection laws that cannot be waived.</p>
 
-    <h3>Purchases and the App Store</h3>
-    <p>Subscriptions and purchases are sold and processed by Apple and are also governed by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>. Refunds are handled by Apple.</p>
+      <h3>Purchases and the App Store</h3>
+      <p>Subscriptions and purchases are sold and processed by Apple and are also governed by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>. Refunds are handled by Apple.</p>
 
-    <h3>Changes and governing law</h3>
-    <p>We may update this disclaimer from time to time; the effective date above shows when it last changed. This disclaimer is governed by the laws of the Province of Alberta and the federal laws of Canada that apply there.</p>
+      <h3>Changes and governing law</h3>
+      <p>We may update this disclaimer from time to time; the effective date above shows when it last changed. This disclaimer is governed by the laws of the Province of Alberta and the federal laws of Canada that apply there.</p>
 
-    <h3>Contact</h3>
-    <p>Questions: <a href="mailto:support@interactivemargins.ca">support@interactivemargins.ca</a></p>
+      <h3>Contact</h3>
+      <p>Questions: <a href="mailto:support@interactivemargins.ca">support@interactivemargins.ca</a></p>
+    </details>
   </section>
 
 </div>
@@ -346,6 +358,15 @@ document.querySelectorAll('.pricing .plans').forEach(function(group){
     t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(t);}});
   });
 });
+function openFromHash(){
+  var el=location.hash&&document.getElementById(location.hash.slice(1));
+  if(el){var d=el.querySelector('details.policy-more');if(d&&!d.open){d.open=true;el.scrollIntoView();}}
+}
+window.addEventListener('hashchange',openFromHash);
+document.querySelectorAll('a[href="#privacy"],a[href="#disclaimer"]').forEach(function(a){
+  a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href')+' details.policy-more');if(d)d.open=true;});
+});
+openFromHash();
 </script>
 </body>
 </html>
