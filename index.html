@@ -94,6 +94,17 @@ section[id],.pricing[id]{scroll-margin-top:72px}
 .pricing .plan{background:#fff}
 .pricing .plan.best{background:#fffbeb}
 .pricing .cta{margin-top:16px}
+.pricing .plan{cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;user-select:none}
+.pricing .plan:hover{border-color:var(--indigo-200);transform:translateY(-1px)}
+.pricing .plan:focus-visible{outline:2px solid var(--indigo-600);outline-offset:2px}
+.pricing .plan.open{border-color:var(--indigo-600);box-shadow:0 0 0 2px rgba(79,70,229,.18)}
+.pricing .plan .name::after{content:"+";margin-left:auto;color:var(--indigo-600);font-weight:800;font-size:16px;line-height:1}
+.pricing .plan.open .name::after{content:"\2212"}
+.pricing .plan .desc{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--slate-200);font-size:13px;color:var(--slate-700,#334155);line-height:1.45}
+.pricing .plan.open .desc{display:block}
+.pricing .plans{align-items:start}
+.pricing .hint{font-size:12px;color:var(--slate-500);margin-top:8px}
+
 
 .policy h3:first-of-type{margin-top:14px}
 footer{background:var(--slate-950);color:var(--slate-400);font-size:12.5px;text-align:center;padding:22px 20px}
@@ -154,22 +165,25 @@ footer a{color:var(--slate-200)}
     </div>
     <div class="pricing" id="pricing">
       <h3>Plans &amp; pricing</h3>
-      <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
+      <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime. Tap a plan for details.</p>
       <div class="plans">
-        <div class="plan best">
+        <div class="plan best" role="button" tabindex="0" aria-expanded="false">
           <div class="name">Yearly <span class="badge">BEST VALUE</span></div>
           <div class="price">$9.99<span class="note"> / year</span></div>
           <div class="note">7-day free trial</div>
+          <div class="desc">Billed once a year after a 7-day free trial, saving about 16% compared with paying monthly.</div>
         </div>
-        <div class="plan">
+        <div class="plan" role="button" tabindex="0" aria-expanded="false">
           <div class="name">Monthly</div>
           <div class="price">$0.99<span class="note"> / month</span></div>
           <div class="note">7-day free trial</div>
+          <div class="desc">Billed month to month after a 7-day free trial, with no long-term commitment, and you can cancel anytime in your Apple ID settings.</div>
         </div>
-        <div class="plan">
+        <div class="plan" role="button" tabindex="0" aria-expanded="false">
           <div class="name">Lifetime</div>
           <div class="price">$19.99<span class="note"> once</span></div>
           <div class="note">One-time purchase. No subscription.</div>
+          <div class="desc">Pay once and use the full app with no subscription and no renewals.</div>
         </div>
       </div>
     <div class="cta">
@@ -203,22 +217,25 @@ footer a{color:var(--slate-200)}
     </div>
     <div class="pricing" id="max-profit-pricing">
       <h3>Plans &amp; pricing</h3>
-      <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
+      <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime. Tap a plan for details.</p>
       <div class="plans">
-        <div class="plan best">
+        <div class="plan best" role="button" tabindex="0" aria-expanded="false">
           <div class="name">Yearly <span class="badge">BEST VALUE</span></div>
           <div class="price">$14.99<span class="note"> / year</span></div>
           <div class="note">7-day free trial</div>
+          <div class="desc">Billed once a year after a 7-day free trial, saving about 37% compared with paying monthly.</div>
         </div>
-        <div class="plan">
+        <div class="plan" role="button" tabindex="0" aria-expanded="false">
           <div class="name">Monthly</div>
           <div class="price">$1.99<span class="note"> / month</span></div>
           <div class="note">7-day free trial</div>
+          <div class="desc">Billed month to month after a 7-day free trial, with no long-term commitment, and you can cancel anytime in your Apple ID settings.</div>
         </div>
-        <div class="plan">
+        <div class="plan" role="button" tabindex="0" aria-expanded="false">
           <div class="name">Lifetime</div>
           <div class="price">$29.99<span class="note"> once</span></div>
           <div class="note">One-time purchase. No subscription.</div>
+          <div class="desc">Pay once and use the full app with no subscription and no renewals.</div>
         </div>
       </div>
     <div class="cta">
@@ -316,5 +333,19 @@ footer a{color:var(--slate-200)}
   © 2026 Sean Borchert (Interactive Margins™) · <a href="#privacy">Privacy Policy</a> · <a href="#disclaimer">Disclaimer</a> · <a href="#support">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
 </footer>
 
+<script>
+document.querySelectorAll('.pricing .plans').forEach(function(group){
+  var tiles=group.querySelectorAll('.plan');
+  function toggle(t){
+    var open=!t.classList.contains('open');
+    tiles.forEach(function(x){x.classList.remove('open');x.setAttribute('aria-expanded','false');});
+    if(open){t.classList.add('open');t.setAttribute('aria-expanded','true');}
+  }
+  tiles.forEach(function(t){
+    t.addEventListener('click',function(){toggle(t);});
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(t);}});
+  });
+});
+</script>
 </body>
 </html>
