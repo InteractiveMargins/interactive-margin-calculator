@@ -67,8 +67,10 @@ main .wrap{padding-top:24px;padding-bottom:48px;display:grid;gap:14px}
 .plan .note{font-size:12.5px;color:var(--slate-500)}
 
 /* apps */
-section[id]{scroll-margin-top:72px}
-@media(max-width:700px){section[id]{scroll-margin-top:146px}}
+section[id],.pricing[id]{scroll-margin-top:72px}
+.pricing{margin-top:20px;padding-top:4px;border-top:1px solid var(--slate-200)}
+.pricing p{margin-top:4px}
+@media(max-width:700px){section[id],.pricing[id]{scroll-margin-top:146px}}
 .apphead{display:flex;align-items:center;gap:14px}
 .apphead img{width:60px;height:60px;border-radius:14px;display:block;flex:none}
 .apphead h2{font-size:22px;line-height:1.2}
@@ -134,32 +136,30 @@ footer a{color:var(--slate-200)}
       <div><b>Retail price</b> = Stripped cost ÷ (1 − Gross margin)</div>
       <div><b>Markup</b> = (Retail price − Stripped cost) ÷ Stripped cost</div>
     </div>
+    <div class="pricing" id="pricing">
+      <h3>Plans</h3>
+      <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
+      <div class="plans">
+        <div class="plan best">
+          <div class="name">Yearly <span class="badge">BEST VALUE</span></div>
+          <div class="price">$9.99<span class="note"> / year</span></div>
+          <div class="note">7-day free trial</div>
+        </div>
+        <div class="plan">
+          <div class="name">Monthly</div>
+          <div class="price">$0.99<span class="note"> / month</span></div>
+          <div class="note">7-day free trial</div>
+        </div>
+        <div class="plan">
+          <div class="name">Lifetime</div>
+          <div class="price">$19.99<span class="note"> once</span></div>
+          <div class="note">One-time purchase. No subscription.</div>
+        </div>
+      </div>
+    </div>
     <div class="cta">
       <a class="btn btn-indigo" href="https://apps.apple.com/app/id6843024951">Get it on the App Store</a>
       <a class="btn btn-line" href="https://app.interactivemargins.ca/">Open the web version</a>
-    </div>
-  </section>
-
-  <section class="card" id="pricing">
-    <span class="label">Pricing</span>
-    <h2>Interactive Margin Calculator plans</h2>
-    <p>Every plan unlocks the full app: all four calculators, promotional pricing, unlimited saved SKUs, your own editable presets, CSV export and any currency. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
-    <div class="plans">
-      <div class="plan best">
-        <div class="name">Yearly <span class="badge">BEST VALUE</span></div>
-        <div class="price">$9.99<span class="note"> / year</span></div>
-        <div class="note">7-day free trial</div>
-      </div>
-      <div class="plan">
-        <div class="name">Monthly</div>
-        <div class="price">$0.99<span class="note"> / month</span></div>
-        <div class="note">7-day free trial</div>
-      </div>
-      <div class="plan">
-        <div class="name">Lifetime</div>
-        <div class="price">$19.99<span class="note"> once</span></div>
-        <div class="note">One-time purchase. No subscription.</div>
-      </div>
     </div>
     <p class="muted" style="margin-top:12px">Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
   </section>
@@ -183,34 +183,31 @@ footer a{color:var(--slate-200)}
       <div><b>Profit per unit</b> = Price × (1 − Card fee %) − True cost</div>
       <div><b>Weekly profit</b> = Profit per unit × Units per week</div>
     </div>
+    <div class="pricing" id="max-profit-pricing">
+      <h3>Plans</h3>
+      <p>Every plan unlocks the full app. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
+      <div class="plans">
+        <div class="plan best">
+          <div class="name">Yearly <span class="badge">BEST VALUE</span></div>
+          <div class="price">$14.99<span class="note"> / year</span></div>
+          <div class="note">7-day free trial</div>
+        </div>
+        <div class="plan">
+          <div class="name">Monthly</div>
+          <div class="price">$1.99<span class="note"> / month</span></div>
+          <div class="note">7-day free trial</div>
+        </div>
+        <div class="plan">
+          <div class="name">Lifetime</div>
+          <div class="price">$29.99<span class="note"> once</span></div>
+          <div class="note">One-time purchase. No subscription.</div>
+        </div>
+      </div>
+    </div>
     <div class="cta">
       <a class="btn btn-indigo" href="https://profit.interactivemargins.ca/">Open Max Profit</a>
     </div>
-    <p class="muted" style="margin-top:12px">Results are estimates based on the numbers and price sensitivity you enter.</p>
-  </section>
-
-  <section class="card" id="max-profit-pricing">
-    <span class="label">Pricing</span>
-    <h2>Max Profit plans</h2>
-    <p>Every plan unlocks the full app: price testing, best-price search, the sales log, unlimited saved SKUs, CSV and PDF export and any currency. Try it free for 7 days with a monthly or yearly plan, or buy it once with Lifetime.</p>
-    <div class="plans">
-      <div class="plan best">
-        <div class="name">Yearly <span class="badge">BEST VALUE</span></div>
-        <div class="price">$14.99<span class="note"> / year</span></div>
-        <div class="note">7-day free trial</div>
-      </div>
-      <div class="plan">
-        <div class="name">Monthly</div>
-        <div class="price">$1.99<span class="note"> / month</span></div>
-        <div class="note">7-day free trial</div>
-      </div>
-      <div class="plan">
-        <div class="name">Lifetime</div>
-        <div class="price">$29.99<span class="note"> once</span></div>
-        <div class="note">One-time purchase. No subscription.</div>
-      </div>
-    </div>
-    <p class="muted" style="margin-top:12px">Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
+    <p class="muted" style="margin-top:12px">Results are estimates based on the numbers and price sensitivity you enter. Prices are in Canadian dollars; the App Store shows the equivalent price in your country. Payment is charged to your Apple ID. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your Apple ID settings. Use of the app is subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>.</p>
   </section>
 
   <section class="card" id="support">
