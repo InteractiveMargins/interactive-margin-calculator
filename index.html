@@ -7,6 +7,24 @@
 <link rel="icon" type="image/png" href="images/favicon.png" />
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 <meta name="description" content="Interactive Margins makes pricing tools for the beverage industry: Interactive Margin Calculator for true cost, retail price and gross margin, and Max Profit for finding your most profitable price." />
+<link rel="canonical" href="https://interactivemargins.ca/" />
+<meta name="theme-color" content="#020617" />
+<meta name="apple-itunes-app" content="app-id=6843024951" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Interactive Margins" />
+<meta property="og:url" content="https://interactivemargins.ca/" />
+<meta property="og:title" content="Interactive Margins™ — Pricing Tools for the Beverage Industry" />
+<meta property="og:description" content="Pricing tools for the beverage industry. Interactive Margin Calculator finds your true cost, retail price and gross margin; Max Profit finds the price that earns the most each week." />
+<meta property="og:image" content="https://interactivemargins.ca/images/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Interactive Margins app screenshots: Interactive Margin Calculator and Max Profit" />
+<meta property="og:locale" content="en_CA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Interactive Margins™ — Pricing Tools for the Beverage Industry" />
+<meta name="twitter:description" content="Pricing tools for the beverage industry. Interactive Margin Calculator finds your true cost, retail price and gross margin; Max Profit finds the price that earns the most each week." />
+<meta name="twitter:image" content="https://interactivemargins.ca/images/og-image.jpg" />
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Interactive Margins", "url": "https://interactivemargins.ca/", "logo": "https://interactivemargins.ca/images/logo.png", "email": "support@interactivemargins.ca", "founder": {"@type": "Person", "name": "Sean Borchert"}}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Interactive Margin Calculator", "operatingSystem": "iOS, Web", "applicationCategory": "BusinessApplication", "url": "https://interactivemargins.ca/#calculator", "downloadUrl": "https://apps.apple.com/app/id6843024951", "offers": [{"@type": "Offer", "name": "Monthly", "price": "0.99", "priceCurrency": "CAD"}, {"@type": "Offer", "name": "Yearly", "price": "9.99", "priceCurrency": "CAD"}, {"@type": "Offer", "name": "Lifetime", "price": "19.99", "priceCurrency": "CAD"}], "publisher": {"@type": "Organization", "name": "Interactive Margins"}}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Max Profit", "operatingSystem": "Web", "applicationCategory": "BusinessApplication", "url": "https://profit.interactivemargins.ca/", "publisher": {"@type": "Organization", "name": "Interactive Margins"}}]</script>
 <style>
 :root{
   --slate-950:#020617;--slate-900:#0f172a;--slate-800:#1e293b;--slate-700:#334155;--slate-600:#475569;--slate-500:#64748b;--slate-400:#94a3b8;--slate-200:#e2e8f0;--slate-100:#f1f5f9;--slate-50:#f8fafc;
@@ -69,7 +87,7 @@ main .wrap{padding-top:24px;padding-bottom:48px;display:grid;gap:14px}
 /* apps */
 section[id],.pricing[id]{scroll-margin-top:72px}
 
-@media(max-width:700px){section[id],.pricing[id]{scroll-margin-top:146px}}
+
 .apphead{display:flex;align-items:center;gap:14px}
 .apphead img{width:60px;height:60px;border-radius:14px;display:block;flex:none}
 .apphead h2{font-size:22px;line-height:1.2}
@@ -80,6 +98,19 @@ section[id],.pricing[id]{scroll-margin-top:72px}
 .btn-line{background:#fff;color:var(--indigo-700);border:1px solid var(--indigo-200)}
 
 
+
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--amber-400);color:var(--slate-950);padding:8px 14px;border-radius:10px;font-weight:800}
+.skip:focus{top:10px;text-decoration:none}
+main:focus{outline:none}
+.nav a:focus-visible,.btn:focus-visible,footer a:focus-visible{outline:2px solid var(--amber-400);outline-offset:2px}
+@media(max-width:700px){
+  .topbar .wrap{flex-wrap:nowrap;gap:10px}
+  .brand{font-size:0;gap:0;flex:none}
+  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+  section[id],.pricing[id]{scroll-margin-top:72px}
+}
 /* screenshot gallery: scroll-linked showcase */
 .gallery{position:relative;margin:22px -24px 6px;padding:34px 0 30px;background:radial-gradient(120% 90% at 50% 0%,#312e81 0%,var(--indigo-950) 45%,var(--slate-950) 100%);overflow:hidden}
 .gallery::before{content:"";position:absolute;inset:auto 10% -40% 10%;height:70%;background:radial-gradient(closest-side,rgba(251,191,36,.18),transparent);pointer-events:none}
@@ -142,6 +173,7 @@ footer a{color:var(--slate-200)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -170,7 +202,7 @@ footer a{color:var(--slate-200)}
   </div>
 </section>
 
-<main>
+<main id="main" tabindex="-1">
 <div class="wrap">
 
   <section class="card app" id="calculator">
@@ -424,9 +456,9 @@ openFromHash();
 <script>
 (function(){
   var lb=document.getElementById('lightbox'),img=lb.querySelector('img'),count=lb.querySelector('.lb-count'),list=[],idx=0,last=null;
-  function show(i){idx=(i+list.length)%list.length;var b=list[idx];img.src=b.dataset.full;img.alt=b.querySelector('img').alt;count.textContent=(idx+1)+' of '+list.length;}
-  function open(group,i,btn){list=group;last=btn;show(i);lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.lb-close').focus();}
-  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
+  function show(i){idx=(i+list.length)%list.length;var b=list[idx];img.src=b.dataset.full;img.alt=b.querySelector('img').alt;count.textContent=(idx+1)+' of '+list.length;[1,-1].forEach(function(k){var n=list[(idx+k+list.length)%list.length];if(n){var p=new Image();p.src=n.dataset.full;}});}
+  function open(group,i,btn){list=group;last=btn;show(i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('main').setAttribute('aria-hidden','true');lb.querySelector('.lb-close').focus();}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';document.getElementById('main').removeAttribute('aria-hidden');if(last)last.focus();}
   document.querySelectorAll('.gallery').forEach(function(g){
     var btns=Array.prototype.slice.call(g.querySelectorAll('.shot'));
     btns.forEach(function(b,i){b.addEventListener('click',function(){open(btns,i,b);});});
@@ -435,7 +467,7 @@ openFromHash();
   lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(idx-1);});
   lb.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();show(idx+1);});
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
-  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){var f=[].slice.call(lb.querySelectorAll('button'));var i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
   var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(idx+(dx<0?1:-1));x0=null;});
 })();
