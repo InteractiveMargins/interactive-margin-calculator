@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 <meta name="description" content="Interactive Margins makes pricing tools for the beverage industry: Interactive Margin Calculator for true cost, retail price and gross margin, and Max Profit for finding your most profitable price." />
 <link rel="canonical" href="https://interactivemargins.ca/" />
-<meta name="theme-color" content="#020617" />
+<meta name="theme-color" content="#fbbf24" id="themeColor" />
 <meta name="apple-itunes-app" content="app-id=6843024951" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interactive Margins" />
@@ -312,6 +312,12 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .promo-x{background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:var(--slate-950);padding:0 4px;margin-left:4px}
 .promo-x:focus-visible,.promo-code:focus-visible,.promo-go:focus-visible{outline:2px solid var(--slate-950);outline-offset:2px}
 @media(max-width:700px){.promo-text{flex-basis:100%;text-align:center}}
+.promo{padding-top:env(safe-area-inset-top)}
+@media(max-width:700px){
+  .promo-in{gap:8px 12px;padding-top:8px;padding-bottom:8px}
+  .promo-tag,.promo-more{display:none}
+  .promo-text{flex-basis:100%;text-align:center;font-size:13.5px}
+}
 </style>
 </head>
 <body id="top">
@@ -320,7 +326,7 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 <div class="promo" id="offer" data-offer role="region" aria-label="Limited-time offer">
   <div class="wrap promo-in">
     <span class="promo-tag">Offer</span>
-    <span class="promo-text"><strong>50% off your first year</strong> of Interactive Margin Calculator, <s>$9.99</s> $4.99. Ends May 31, 2027.</span>
+    <span class="promo-text"><strong>50% off your first year</strong><span class="promo-more"> of Interactive Margin Calculator,</span> <s>$9.99</s> $4.99<span class="promo-more">. Ends May 31, 2027</span>.</span>
     <button type="button" class="promo-code" data-copy="LINKEDIN50" aria-label="Copy offer code LINKEDIN50"><strong>LINKEDIN50</strong><em>Copy</em></button>
     <a class="promo-go" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6843024951&amp;code=LINKEDIN50">Redeem →</a>
     <button type="button" class="promo-x" aria-label="Dismiss offer">&times;</button>
@@ -743,7 +749,9 @@ openFromHash();
 (function(){
   /* hide the LINKEDIN50 offer after it ends: May 31, 2027, end of day Mountain time */
   if(Date.now()>Date.parse('2027-06-01T06:00:00Z')){document.querySelectorAll('[data-offer]').forEach(function(e){e.remove();});}
-  var px=document.querySelector('.promo-x');if(px){try{if(sessionStorage.getItem('promoHidden')){var p=document.getElementById('offer');if(p)p.remove();}}catch(e){}px.addEventListener('click',function(){var p=document.getElementById('offer');if(p)p.remove();try{sessionStorage.setItem('promoHidden','1')}catch(e){}});}
+  function setDark(){var t=document.getElementById('themeColor');if(t)t.setAttribute('content','#020617');}
+  if(!document.getElementById('offer'))setDark();
+  var px=document.querySelector('.promo-x');if(px){try{if(sessionStorage.getItem('promoHidden')){var p=document.getElementById('offer');if(p)p.remove();setDark();}}catch(e){}px.addEventListener('click',function(){var p=document.getElementById('offer');if(p)p.remove();setDark();try{sessionStorage.setItem('promoHidden','1')}catch(e){}});}
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
       var em=b.querySelector('em'),code=b.getAttribute('data-copy');
