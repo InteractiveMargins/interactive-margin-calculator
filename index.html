@@ -289,12 +289,12 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .ring .shade{position:absolute;inset:0;border-radius:23px;background:#020617;opacity:0}
 .ring .chip{left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}
 /* gentle float that keeps going while the ring holds; separate from the JS transform */
-@keyframes ringfloat{0%,100%{translate:0 5px;rotate:-1.1deg}50%{translate:0 -7px;rotate:1.1deg}}
-@keyframes chipfloat{0%,100%{translate:0 -2px}50%{translate:0 4px}}
-.ring{animation:ringfloat 4.6s ease-in-out infinite}
-.ring2{animation-duration:5.4s;animation-delay:-1.8s}
-.ring3{animation-duration:5s;animation-delay:-3.4s}
-.ring .chip{animation:chipfloat 3.8s ease-in-out infinite}
+@keyframes ringfloat{0%,100%{translate:0 2.5px;rotate:-.45deg}50%{translate:0 -3.5px;rotate:.45deg}}
+@keyframes chipfloat{0%,100%{translate:0 -1px}50%{translate:0 2px}}
+.ring{animation:ringfloat 5.6s ease-in-out infinite}
+.ring2{animation-duration:6.4s;animation-delay:-1.8s}
+.ring3{animation-duration:6s;animation-delay:-3.4s}
+.ring .chip{animation:chipfloat 5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ring,.ring .chip{animation:none}}
 .ring1{z-index:3}
 .ring2{transform:translateX(75%) scale(.74);z-index:1}
@@ -304,6 +304,15 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
   .hero-art{height:360px}
   .ring{top:6px;width:152px;height:330px;margin-left:-76px}
   .ring .ph,.ring .shade{border-radius:20px}
+}
+@media(min-width:821px){
+  .hero .cta{display:grid;grid-template-columns:max-content max-content;gap:18px}
+  .hero .cta .cta-item:first-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+  .hero .cta .cta-item:first-child{grid-column:1/-1}
+  .hero .cta .hero-ghost{width:100%;justify-content:center;padding-left:6px;padding-right:6px;white-space:nowrap}
 }
 /* v3 focus pass */
 .hero .wrap.hero-grid{padding-top:64px;padding-bottom:64px}
@@ -417,6 +426,10 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
         <div class="cta-item">
           <span class="cta-cap"><img src="images/max-profit-icon.svg" alt="" width="16" height="16" />Max Profit · Web</span>
           <a class="btn btn-ghost hero-ghost" href="#max-profit">Explore Max Profit</a>
+        </div>
+        <div class="cta-item">
+          <span class="cta-cap"><img src="images/interactive-inventory-icon.svg" alt="" width="16" height="16" />Inventory · Soon</span>
+          <a class="btn btn-ghost hero-ghost" href="#coming-next">Explore Inventory</a>
         </div>
       </div>
     </div>
