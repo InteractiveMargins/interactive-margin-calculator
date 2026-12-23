@@ -204,20 +204,12 @@ footer a{color:var(--slate-200)}
 .trust .ic{width:17px;height:17px;color:var(--amber-300);flex:none}
 .hero-art{position:relative;height:440px}
 .hero-art .glow{position:absolute;inset:10% 5%;background:radial-gradient(closest-side,rgba(129,140,248,.45),transparent);filter:blur(10px)}
-.ph{position:absolute;width:190px;height:auto;border-radius:24px;box-shadow:0 40px 70px -25px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
-.ph1{left:6%;top:30px;transform:rotate(-7deg);animation:float1 7s ease-in-out infinite}
-.ph2{right:4%;top:0;transform:rotate(6deg);animation:float2 8s ease-in-out infinite}
-@keyframes float1{50%{transform:rotate(-7deg) translateY(-10px)}}
-@keyframes float2{50%{transform:rotate(6deg) translateY(10px)}}
 .chip{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:14px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
 .chip:hover{text-decoration:none;border-color:rgba(251,191,36,.5)}
 .chip img{width:28px;height:28px;border-radius:8px}
-.chip1{left:0;bottom:46px}
-.chip2{right:0;bottom:120px}
 @media(max-width:820px){
   .hero .wrap.hero-grid{grid-template-columns:1fr;padding-top:40px;padding-bottom:20px}
   .hero-art{height:330px;max-width:420px;width:100%;margin:0 auto}
-  .ph{width:150px}
 }
 h3.sub{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--slate-500);margin-top:26px}
 .appbody>h3.sub:first-child{margin-top:4px}
@@ -250,7 +242,7 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ph1,.ph2{animation:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .hero .cta{align-items:center}
 .store-badge{display:inline-block;line-height:0;border-radius:10px}
 .store-badge img{height:54px;width:auto;display:block}
@@ -289,29 +281,21 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .offer-chip{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:#fde68a;font-size:12.5px;font-weight:700}
 .offer-chip:hover{text-decoration:none;background:rgba(251,191,36,.2)}
 .offer-chip span{background:var(--amber-400);color:var(--slate-950);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-/* three apps in the hero */
-.ph{width:min(152px,37%);border-radius:20px}
-.hero-art{height:400px}
-.ph1{left:0;top:44px}
-.ph2{left:calc(50% - min(76px,18.5%));right:auto;top:0;z-index:1;transform:none;animation-name:float2}
-.ph3{right:0;top:44px;transform:rotate(7deg);animation:float3 7.5s ease-in-out infinite}
-@keyframes float2{50%{transform:translateY(10px)}}
-@keyframes float3{50%{transform:rotate(7deg) translateY(-10px)}}
-.chip{z-index:2}
-.chip1{left:0;bottom:10px}
-.chip2{right:auto;left:50%;margin-left:-59px;bottom:112px}
-.chip3{right:0;bottom:46px}
+/* three apps on a turning ring in the hero */
+.hero-art{height:440px}
+.ring{position:absolute;left:50%;top:14px;width:180px;height:391px;margin-left:-90px;display:block;will-change:transform;-webkit-tap-highlight-color:transparent}
+.ring:hover{text-decoration:none}
+.ring .ph{display:block;width:100%;height:100%;border-radius:23px;box-shadow:0 40px 70px -25px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1)}
+.ring .shade{position:absolute;inset:0;border-radius:23px;background:#020617;opacity:0}
+.ring .chip{left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}
+.ring1{z-index:3}
+.ring2{transform:translateX(75%) scale(.74);z-index:1}
+.ring3{transform:translateX(-75%) scale(.74);z-index:1}
 .soon{background:var(--amber-400);color:var(--slate-950);border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 @media(max-width:820px){
-  .hero-art{height:310px}
-  .ph{width:128px;border-radius:17px}
-  .ph1,.ph3{top:30px}
-  .ph2{left:calc(50% - 64px)}
-  .chip{font-size:11.5px;gap:6px;padding:5px 9px 5px 5px;border-radius:12px}
-  .chip img{width:24px;height:24px;border-radius:7px}
-  .chip1{bottom:0}
-  .chip2{margin-left:-51px;bottom:92px}
-  .chip3{bottom:34px}
+  .hero-art{height:360px}
+  .ring{top:6px;width:152px;height:330px;margin-left:-76px}
+  .ring .ph,.ring .shade{border-radius:20px}
 }
 /* v3 focus pass */
 .hero .wrap.hero-grid{padding-top:64px;padding-bottom:64px}
@@ -430,12 +414,18 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="glow"></div>
-      <img class="ph ph1" src="images/screens/margin-calculator/3-retail-price-thumb.jpg" alt="" width="440" height="956" />
-      <img class="ph ph2" src="images/screens/max-profit/2-best-price-thumb.jpg" alt="" width="440" height="956" />
-      <img class="ph ph3" src="images/screens/interactive-inventory/1-forecast-thumb.jpg" alt="" width="440" height="956" />
-      <a class="chip chip1" href="#calculator" tabindex="-1"><img src="images/margin-calculator-icon.svg" alt="" width="28" height="28" />Margin Calculator</a>
-      <a class="chip chip2" href="#max-profit" tabindex="-1"><img src="images/max-profit-icon.svg" alt="" width="28" height="28" />Max Profit</a>
-      <a class="chip chip3" href="#coming-next" tabindex="-1"><img src="images/interactive-inventory-icon.svg" alt="" width="28" height="28" />Inventory<span class="soon">Soon</span></a>
+      <a class="ring ring1" href="#calculator" tabindex="-1">
+        <img class="ph" src="images/screens/margin-calculator/3-retail-price-thumb.jpg" alt="" width="440" height="956" /><span class="shade"></span>
+        <span class="chip"><img src="images/margin-calculator-icon.svg" alt="" width="28" height="28" />Margin Calculator</span>
+      </a>
+      <a class="ring ring2" href="#max-profit" tabindex="-1">
+        <img class="ph" src="images/screens/max-profit/2-best-price-thumb.jpg" alt="" width="440" height="956" /><span class="shade"></span>
+        <span class="chip"><img src="images/max-profit-icon.svg" alt="" width="28" height="28" />Max Profit</span>
+      </a>
+      <a class="ring ring3" href="#coming-next" tabindex="-1">
+        <img class="ph" src="images/screens/interactive-inventory/1-forecast-thumb.jpg" alt="" width="440" height="956" /><span class="shade"></span>
+        <span class="chip"><img src="images/interactive-inventory-icon.svg" alt="" width="28" height="28" />Inventory<span class="soon">Soon</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -912,6 +902,46 @@ openFromHash();
     if(mq.addEventListener)mq.addEventListener('change',function(e){userPaused=e.matches;sync();});
     label();
   });
+})();
+</script>
+<script>
+(function(){
+  /* hero ring: each app turns to the front, holds, then the next one follows */
+  var HOLD=2000,TURN=950,art=document.querySelector('.hero-art');if(!art)return;
+  var cards=[].slice.call(art.querySelectorAll('.ring')),n=cards.length,still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var pos=0,front=0,from=0,start=0,moving=false,hover=false,seen=true,timer=0;
+  function draw(){
+    var r=Math.min(art.clientWidth*.385,170);
+    cards.forEach(function(c,i){
+      var a=(i-pos)*2*Math.PI/n,d=(Math.cos(a)+.5)/1.5,x=Math.sin(a);
+      c.style.transform='perspective(900px) translateX('+(x*r).toFixed(1)+'px) scale('+(.74+.26*d).toFixed(3)+') rotateY('+(-x*24).toFixed(1)+'deg)';
+      c.style.zIndex=Math.round(d*10)+5;
+      c.querySelector('.shade').style.opacity=Math.min(.6,.42*(1-d)).toFixed(2);
+      var h=c.querySelector('.chip');h.style.opacity=Math.max(0,d*2-1).toFixed(2);
+    });
+  }
+  function queue(){clearTimeout(timer);if(!moving&&!hover&&seen&&!document.hidden&&!still.matches)timer=setTimeout(function(){go(front+1);},HOLD);}
+  function go(to){
+    clearTimeout(timer);front=to;from=pos;
+    if(still.matches){pos=to;draw();return;}
+    moving=true;start=0;requestAnimationFrame(step);
+  }
+  function step(t){
+    if(!start)start=t;
+    var k=Math.min(1,(t-start)/TURN),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    pos=from+(front-from)*e;draw();
+    if(k<1)requestAnimationFrame(step);else{moving=false;queue();}
+  }
+  cards.forEach(function(c,i){c.addEventListener('click',function(ev){
+    var off=((i-front)%n+n)%n;if(!off&&!moving)return;
+    ev.preventDefault();ev.stopImmediatePropagation();if(moving)return;go(front+(off>n/2?off-n:off));
+  },true);});
+  art.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hover=true;clearTimeout(timer);}});
+  art.addEventListener('pointerleave',function(){hover=false;queue();});
+  document.addEventListener('visibilitychange',queue);window.addEventListener('resize',draw);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;queue();}).observe(art);
+  if(still.addEventListener)still.addEventListener('change',queue);
+  draw();queue();
 })();
 </script>
 </body>
