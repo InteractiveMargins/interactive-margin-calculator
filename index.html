@@ -105,7 +105,7 @@ main:focus{outline:none}
 .nav a:focus-visible,.btn:focus-visible,footer a:focus-visible{outline:2px solid var(--amber-400);outline-offset:2px}
 .hero-name{display:none}
 .hero p.lead{text-wrap:balance}
-@media(max-width:767px){.topbar .brand{font-size:0;gap:0}.hero-name{display:block;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#fff;margin-bottom:8px}}
+@media(max-width:767px){.topbar .brand{font-size:0;gap:0}.hero-name{display:block;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#fff;margin-bottom:8px}}
 @media(max-width:700px){
   .topbar .wrap{flex-wrap:nowrap;gap:10px}
   .brand{font-size:0;gap:0;flex:none}
@@ -386,6 +386,13 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .next-foot{margin-top:16px;font-size:14px;color:var(--slate-600)}
 @media(max-width:620px){.next{padding:22px}.next-grid{grid-template-columns:1fr}}
 .next-sub{margin-top:2px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo-700)}
+/* hero type: one family, three sizes (headline, 16px, 12px), two weights */
+.hero p.lead,.hero-name,.hero .hero-ghost{font-size:16px}
+.hero .eyebrow,.hero .cta-cap,.hero .chip,.hero .soon{font-size:12px}
+.hero .eyebrow,.hero .cta-cap{letter-spacing:.08em}
+.hero .soon{letter-spacing:.04em;padding:1px 7px}
+@media(max-width:374px){.hero .cta-cap{letter-spacing:.02em;white-space:nowrap}}
+.promo-x{font-family:inherit}
 </style>
 </head>
 <body id="top">
