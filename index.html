@@ -103,7 +103,9 @@ section[id],.pricing[id]{scroll-margin-top:72px}
 .skip:focus{top:10px;text-decoration:none}
 main:focus{outline:none}
 .nav a:focus-visible,.btn:focus-visible,footer a:focus-visible{outline:2px solid var(--amber-400);outline-offset:2px}
-@media(max-width:767px){.topbar .brand{font-size:0;gap:0}}
+.hero-name{display:none}
+.hero p.lead{text-wrap:balance}
+@media(max-width:767px){.topbar .brand{font-size:0;gap:0}.hero-name{display:block;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#fff;margin-bottom:8px}}
 @media(max-width:700px){
   .topbar .wrap{flex-wrap:nowrap;gap:10px}
   .brand{font-size:0;gap:0;flex:none}
@@ -415,9 +417,10 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="eyebrow">Pricing tools for the beverage industry</div>
+      <div class="hero-name">Interactive Margins™</div>
+      <div class="eyebrow">Pricing &amp; inventory tools for beverage</div>
       <h1>Know your true cost.<br /><span class="grad">Protect your profit.</span></h1>
-      <p class="lead">Two pricing apps that find your real cost and the price that earns you the most.</p>
+      <p class="lead">Category management apps that find your real cost, your best price and how much to order.</p>
       <div class="cta">
         <div class="cta-item">
           <span class="cta-cap"><img src="images/margin-calculator-icon.svg" alt="" width="16" height="16" />Margin Calculator · iPhone</span>
