@@ -289,6 +289,30 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
 .offer-chip{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:#fde68a;font-size:12.5px;font-weight:700}
 .offer-chip:hover{text-decoration:none;background:rgba(251,191,36,.2)}
 .offer-chip span{background:var(--amber-400);color:var(--slate-950);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+/* three apps in the hero */
+.ph{width:min(152px,37%);border-radius:20px}
+.hero-art{height:400px}
+.ph1{left:0;top:44px}
+.ph2{left:calc(50% - min(76px,18.5%));right:auto;top:0;z-index:1;transform:none;animation-name:float2}
+.ph3{right:0;top:44px;transform:rotate(7deg);animation:float3 7.5s ease-in-out infinite}
+@keyframes float2{50%{transform:translateY(10px)}}
+@keyframes float3{50%{transform:rotate(7deg) translateY(-10px)}}
+.chip{z-index:2}
+.chip1{left:0;bottom:10px}
+.chip2{right:auto;left:50%;margin-left:-59px;bottom:112px}
+.chip3{right:0;bottom:46px}
+.soon{background:var(--amber-400);color:var(--slate-950);border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:820px){
+  .hero-art{height:310px}
+  .ph{width:128px;border-radius:17px}
+  .ph1,.ph3{top:30px}
+  .ph2{left:calc(50% - 64px)}
+  .chip{font-size:11.5px;gap:6px;padding:5px 9px 5px 5px;border-radius:12px}
+  .chip img{width:24px;height:24px;border-radius:7px}
+  .chip1{bottom:0}
+  .chip2{margin-left:-51px;bottom:92px}
+  .chip3{bottom:34px}
+}
 /* v3 focus pass */
 .hero .wrap.hero-grid{padding-top:64px;padding-bottom:64px}
 .hero p.lead{font-size:17px;max-width:44ch}
@@ -408,8 +432,10 @@ footer{text-align:left;padding:40px 0 24px;border-top:1px solid var(--slate-800)
       <div class="glow"></div>
       <img class="ph ph1" src="images/screens/margin-calculator/3-retail-price-thumb.jpg" alt="" width="440" height="956" />
       <img class="ph ph2" src="images/screens/max-profit/2-best-price-thumb.jpg" alt="" width="440" height="956" />
+      <img class="ph ph3" src="images/screens/interactive-inventory/1-forecast-thumb.jpg" alt="" width="440" height="956" />
       <a class="chip chip1" href="#calculator" tabindex="-1"><img src="images/margin-calculator-icon.svg" alt="" width="28" height="28" />Margin Calculator</a>
       <a class="chip chip2" href="#max-profit" tabindex="-1"><img src="images/max-profit-icon.svg" alt="" width="28" height="28" />Max Profit</a>
+      <a class="chip chip3" href="#coming-next" tabindex="-1"><img src="images/interactive-inventory-icon.svg" alt="" width="28" height="28" />Inventory<span class="soon">Soon</span></a>
     </div>
   </div>
 </section>
